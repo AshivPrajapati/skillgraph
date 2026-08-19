@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class RecommendationService {
 
-  private apiUrl = 'http://localhost:3000/api/recommendations';
+  private apiUrl = 'https://skillgraph-backend-77uu.onrender.com/api/recommendations';
 
   constructor(private http: HttpClient) {}
 
