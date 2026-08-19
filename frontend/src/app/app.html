@@ -1,0 +1,160 @@
+<div class="container">
+
+  <h1>SkillGraph</h1>
+
+  <p class="subtitle">
+    Find job opportunities based on your skills
+  </p>
+
+  <div class="search-section">
+
+    <label for="candidate">
+      Select Candidate
+    </label>
+
+    <select
+      id="candidate"
+      [(ngModel)]="candidateName">
+
+      <option value="Rahul">Rahul</option>
+      <option value="Priya">Priya</option>
+      <option value="Amit">Amit</option>
+
+    </select>
+
+    <button
+      (click)="findJobs()"
+      [disabled]="loading">
+
+      @if (loading) {
+        Finding Jobs...
+      } @else {
+        Find Jobs
+      }
+
+    </button>
+
+  </div>
+
+
+  @if (errorMessage) {
+
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  }
+
+
+  @if (loading) {
+
+    <div class="status-message">
+      Finding suitable jobs...
+    </div>
+
+  }
+
+
+  @if (!loading && !errorMessage &&
+       recommendations.length === 0 &&
+       relatedRecommendations.length === 0) {
+
+    <div class="status-message">
+      Select a candidate and click "Find Jobs" to see recommendations.
+    </div>
+
+  }
+
+
+  @if (!loading && recommendations.length > 0) {
+
+    <div class="results">
+
+      <h2>Recommended Jobs</h2>
+
+      @for (recommendation of recommendations; track $index) {
+
+        <div class="job-card">
+
+          <h3>
+            {{ recommendation.job }}
+          </h3>
+
+          <p>
+            Matched skill:
+            <strong>{{ recommendation.skill }}</strong>
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+
+  @if (!loading && recommendations.length === 0 && !errorMessage) {
+
+    <div class="status-message">
+      No direct job recommendations found for this candidate.
+    </div>
+
+  }
+
+
+  @if (!loading && relatedRecommendations.length > 0) {
+
+    <div class="results">
+
+      <h2>Related Skill Opportunities</h2>
+
+      <p class="section-description">
+        These opportunities were discovered through related skills in the
+        SkillGraph.
+      </p>
+
+      @for (recommendation of relatedRecommendations; track $index) {
+
+        <div class="job-card">
+
+          <h3>
+            {{ recommendation.job }}
+          </h3>
+
+          <p>
+            Current skill:
+            <strong>{{ recommendation.currentSkill }}</strong>
+          </p>
+
+          <p>
+            Related skill:
+            <strong>{{ recommendation.relatedSkill }}</strong>
+          </p>
+
+          <p>
+            Company:
+            <strong>{{ recommendation.company }}</strong>
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+
+  @if (!loading &&
+       relatedRecommendations.length === 0 &&
+       recommendations.length > 0 &&
+       !errorMessage) {
+
+    <div class="status-message">
+      No additional related-skill opportunities found.
+    </div>
+
+  }
+
+</div>

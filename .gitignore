@@ -1,0 +1,17 @@
+# Environment variables
+.env
+backend/.env
+
+# Node
+node_modules/
+
+# Angular
+frontend/.angular/
+frontend/dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
