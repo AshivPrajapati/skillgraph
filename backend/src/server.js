@@ -7,7 +7,14 @@ const recommendationRoutes = require('./routes/recommendationRoutes');
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [
+  'http://localhost:4200',
+  'https://skillgraph-psi.vercel.app'
+];
+
+app.use(cors({
+  origin: allowedOrigins
+}));
 app.use(express.json());
 
 app.use('/api/recommendations', recommendationRoutes);
